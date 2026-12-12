@@ -1,28 +1,100 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Рядом · Лера</title><link rel="stylesheet" href="style.css"><link rel="icon" href="lera.png"></head>
-<body>
-<header><div class="wrap">
-<div class="brand"><svg width="40" height="40" viewBox="0 0 40 40"><path fill="#e85939" d="M4 19C4 -2 37 -5 37 18Q37 36 16 34L6 39 8 30Q4 26 4 19"/><path d="M12 18q7 13 16 -1" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Рядом</div>
-<nav><button data-page="chat" class="active" data-i="chat">Чат</button><button data-page="news" data-i="news">Новости</button><button data-page="memory" data-i="book">Память</button></nav>
-<button class="round" id="settings" aria-label="Настройки общения" data-i="tune"></button>
-</div></header>
-<main class="wrap">
-<aside>
-<button id="profile"><img src="lera.png" alt="Портрет Леры"><span><strong>Лера, 25</strong><small data-i="pin">Ташкент, Узбекистан</small></span></button>
-<button id="mood"></button>
-<p class="quote">Снимаю на плёнку, собираю старые вывески и всегда замечаю котов.</p>
-<button class="about" id="about">Больше обо мне <span data-i="arrow"></span></button>
-</aside>
-<section>
-<div id="chat">
-<div class="bar"><b><i></i> На связи</b><button id="mode">Локальный режим</button><span id="clock" data-i="clock"></span></div>
-<div id="thread" role="log" aria-label="Переписка"></div>
-<div class="bottom">
-<div id="status" role="status"></div><div id="chips"></div>
-<form><textarea id="input" placeholder="Написать Лере…" rows="1" maxlength="1500" aria-label="Сообщение"></textarea><button id="send" aria-label="Отправить" data-i="send"></button></form>
-</div></div>
-<div id="news" hidden></div><div id="memory" hidden></div>
-</section></main>
-<dialog><div class="bar"><h2></h2><button aria-label="Закрыть" class="round" id="close" data-i="close"></button></div><div id="detail"></div></dialog>
-<script type="module" src="app.mjs"></script></body></html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Рядом · Лера</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="lera.png" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg width="40" height="40" viewBox="0 0 40 40">
+            <path
+              fill="#e85939"
+              d="M4 19C4 -2 37 -5 37 18Q37 36 16 34L6 39 8 30Q4 26 4 19"
+            />
+            <path
+              d="M12 18q7 13 16 -1"
+              stroke="white"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+            /></svg
+          >Рядом
+        </div>
+        <nav>
+          <button data-page="chat" class="active" data-i="chat">Чат</button
+          ><button data-page="news" data-i="news">Новости</button
+          ><button data-page="memory" data-i="book">Память</button>
+        </nav>
+        <button
+          class="round"
+          id="settings"
+          aria-label="Настройки общения"
+          data-i="tune"
+        ></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <button id="profile">
+          <img src="lera.png" alt="Портрет Леры" /><span
+            ><strong>Лера, 25</strong
+            ><small data-i="pin">Ташкент, Узбекистан</small></span
+          >
+        </button>
+        <button id="mood"></button>
+        <p class="quote">
+          Снимаю на плёнку, собираю старые вывески и всегда замечаю котов.
+        </p>
+        <button class="about" id="about">
+          Больше обо мне <span data-i="arrow"></span>
+        </button>
+      </aside>
+      <section>
+        <div id="chat">
+          <div class="bar">
+            <b><i></i> На связи</b><button id="mode">Локальный режим</button
+            ><span id="clock" data-i="clock"></span>
+          </div>
+          <div id="thread" role="log" aria-label="Переписка"></div>
+          <div class="bottom">
+            <div id="status" role="status"></div>
+            <div id="chips"></div>
+            <form>
+              <textarea
+                id="input"
+                placeholder="Написать Лере…"
+                rows="1"
+                maxlength="1500"
+                aria-label="Сообщение"
+              ></textarea
+              ><button id="send" aria-label="Отправить" data-i="send"></button>
+            </form>
+          </div>
+        </div>
+        <div id="news" hidden></div>
+        <div id="memory" hidden></div>
+      </section>
+    </main>
+    <dialog>
+      <div class="bar">
+        <h2></h2>
+        <button
+          aria-label="Закрыть"
+          class="round"
+          id="close"
+          data-i="close"
+        ></button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
