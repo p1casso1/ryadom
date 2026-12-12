@@ -1,0 +1,5 @@
+.codex/
+generated_images/
+__pycache__/
+*.zip
+.env
