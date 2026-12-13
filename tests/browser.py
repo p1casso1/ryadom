@@ -92,6 +92,16 @@ with sync_playwright() as p:
     page.reload()
     expect(page.locator('#status')).to_contain_text('восстановлен')
     expect(page.locator('#thread')).to_contain_text('Как дела?')
+    if os.getenv('OLLAMA_MODEL'):
+        page.route('**/config', lambda r: r.continue_())
+        page.route('**/reply', lambda r: r.continue_())
+        page.reload()
+        message('Пиши покороче')
+        message('Без вопросов')
+        model_reply = message('Что тебе больше всего нравится в вечернем Ташкенте?')
+        assert model_reply.strip()
+        assert '?' not in model_reply
+        assert len([x for x in model_reply.split('.') if x.strip()]) <= 2
     assert not errors, errors
     print('Browser checks passed')
     browser.close()

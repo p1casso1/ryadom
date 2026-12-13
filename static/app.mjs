@@ -401,12 +401,17 @@ async function send(text, article = null) {
         body: JSON.stringify(context(state)),
       })
       reply = data.reply
-      if (
-        (!state.prefs.level ||
-          (state.prefs.level === 1 && state.prefs.turn % 2 === 0)) &&
-        reply.includes('?')
-      )
-        reply = result.reply
+      const noQuestions =
+        !state.prefs.level ||
+        (state.prefs.level === 1 && state.prefs.turn % 2 === 0)
+      if (noQuestions && reply.includes('?')) {
+        const cleaned = reply
+          .split(/(?<=[.!?])\s+/)
+          .filter((part) => !part.includes('?'))
+          .join(' ')
+          .trim()
+        reply = cleaned || result.reply
+      }
       if (state.prefs.short) reply = reply.split(/(?<=[.!?])\s/)[0]
     } catch {
       warning =
