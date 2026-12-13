@@ -66,7 +66,7 @@ OLLAMA_MODEL=qwen2.5:3b python3 server.py
 Базовые тесты требуют Python и Node.js 20+. Для браузерной проверки отдельно установите Playwright и запустите сервер. Браузерный сценарий перезаписывает скриншоты синтетическими данными.
 
 ```sh
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests -t .
 node --test tests/engine.test.mjs
 python3 -m pip install playwright
 python3 -m playwright install chromium
