@@ -128,7 +128,7 @@ const eventRow = (e) =>
   '</small><b>' +
   esc(e.why) +
   ' → ' +
-  e.mood +
+  esc(e.mood) +
   '</b>' +
   (e.chapter != null ? '<p>' + chapters[e.chapter][1] + '</p>' : '') +
   '</article>'
